@@ -172,58 +172,58 @@ export function useSudokuGame(config: GameConfig, resume: boolean) {
 
   const applyValue = useCallback(
     (index: number, value: number) => {
-      setState((prev) => {
-        if (!prev || prev.puzzle[index] !== 0 || completed) return prev;
-        pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
+      const prev = stateRef.current;
+      if (!prev || prev.puzzle[index] !== 0 || completed) return;
+      pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
 
-        const values = [...prev.values];
-        const notes = prev.notes.map((n) => [...n]);
-        let mistakes = prev.mistakes;
+      const values = [...prev.values];
+      const notes = prev.notes.map((n) => [...n]);
+      let mistakes = prev.mistakes;
 
-        if (values[index] === value) {
-          values[index] = 0;
-          playSfx("erase", settings.sound);
-        } else {
-          values[index] = value;
-          notes[index] = [];
-          if (prev.solution[index] === value) {
-            playSfx("place", settings.sound);
-            setLastAction({ index, kind: "ok" });
-            // limpa anotações dos pares
-            for (const p of peersOf(spec, index)) {
-              notes[p] = notes[p].filter((n) => n !== value);
-            }
-          } else {
-            mistakes += 1;
-            playSfx("error", settings.sound);
-            setLastAction({ index, kind: "erro" });
+      if (values[index] === value) {
+        values[index] = 0;
+        playSfx("erase", settings.sound);
+      } else {
+        values[index] = value;
+        notes[index] = [];
+        if (prev.solution[index] === value) {
+          playSfx("place", settings.sound);
+          setLastAction({ index, kind: "ok" });
+          for (const p of peersOf(spec, index)) {
+            notes[p] = notes[p].filter((n) => n !== value);
           }
+        } else {
+          mistakes += 1;
+          playSfx("error", settings.sound);
+          setLastAction({ index, kind: "erro" });
         }
+      }
 
-        const next = { ...prev, values, notes, mistakes };
-        if (next.values.every((v, i) => v === next.solution[i])) {
-          window.setTimeout(() => finish(next), 120);
-        }
-        return next;
-      });
+      const next = { ...prev, values, notes, mistakes };
+      stateRef.current = next;
+      setState(next);
+      if (next.values.every((v, i) => v === next.solution[i])) {
+        window.setTimeout(() => finish(next), 140);
+      }
     },
     [completed, pushHistory, settings.sound, spec, finish],
   );
 
   const applyNote = useCallback(
     (index: number, value: number) => {
-      setState((prev) => {
-        if (!prev || prev.puzzle[index] !== 0 || completed) return prev;
-        pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
-        const notes = prev.notes.map((n) => [...n]);
-        const values = [...prev.values];
-        values[index] = 0;
-        notes[index] = notes[index].includes(value)
-          ? notes[index].filter((n) => n !== value)
-          : [...notes[index], value].sort((a, b) => a - b);
-        playSfx("note", settings.sound);
-        return { ...prev, values, notes, usedNotes: true };
-      });
+      const prev = stateRef.current;
+      if (!prev || prev.puzzle[index] !== 0 || completed) return;
+      pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
+      const notes = prev.notes.map((n) => [...n]);
+      const values = [...prev.values];
+      values[index] = 0;
+      notes[index] = notes[index].includes(value)
+        ? notes[index].filter((n) => n !== value)
+        : [...notes[index], value].sort((a, b) => a - b);
+      playSfx("note", settings.sound);
+      const next = { ...prev, values, notes, usedNotes: true };
+      stateRef.current = next;
+      setState(next);
     },
     [completed, pushHistory, settings.sound],
   );
@@ -239,16 +239,17 @@ export function useSudokuGame(config: GameConfig, resume: boolean) {
 
   const erase = useCallback(() => {
     if (selected === null || paused || completed) return;
-    setState((prev) => {
-      if (!prev || prev.puzzle[selected] !== 0) return prev;
-      pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
-      const values = [...prev.values];
-      const notes = prev.notes.map((n) => [...n]);
-      values[selected] = 0;
-      notes[selected] = [];
-      playSfx("erase", settings.sound);
-      return { ...prev, values, notes };
-    });
+    const prev = stateRef.current;
+    if (!prev || prev.puzzle[selected] !== 0) return;
+    pushHistory({ values: [...prev.values], notes: prev.notes.map((n) => [...n]) });
+    const values = [...prev.values];
+    const notes = prev.notes.map((n) => [...n]);
+    values[selected] = 0;
+    notes[selected] = [];
+    playSfx("erase", settings.sound);
+    const next = { ...prev, values, notes };
+    stateRef.current = next;
+    setState(next);
   }, [selected, paused, completed, pushHistory, settings.sound]);
 
   const undo = useCallback(() => {
