@@ -47,6 +47,7 @@ export function useSudokuGame(config: GameConfig, resume: boolean) {
   const [unlocked, setUnlocked] = useState<Achievement[]>([]);
   const [lastAction, setLastAction] = useState<{ index: number; kind: "ok" | "erro" | "dica" } | null>(null);
   const [cooldown, setCooldown] = useState(0);
+  const stateRef = useRef<SavedGame | null>(null);
   const undoStack = useRef<Snapshot[]>([]);
   const redoStack = useRef<Snapshot[]>([]);
   const [historyTick, setHistoryTick] = useState(0);
