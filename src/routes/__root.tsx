@@ -83,20 +83,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#7aa4b8" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "Sudoku" },
-      { title: "Sudoku Sereno — Sudoku online e relaxante" },
+      { title: "Sudoku Sereno — jogue Sudoku clássico e mini online" },
       {
         name: "description",
         content:
-          "Sudoku clássico 9x9 e mini 6x6 com anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador.",
+          "Sudoku moderno e relaxante com quatro níveis, mini 6x6, anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador.",
       },
       { name: "author", content: "Murilo Ferreira da Silva" },
-      { property: "og:title", content: "Sudoku Sereno" },
+      { property: "og:title", content: "Sudoku Sereno — jogue Sudoku clássico e mini online" },
       {
         property: "og:description",
-        content: "Sudoku moderno e relaxante, grátis, no celular e no PC.",
+        content: "Sudoku moderno e relaxante com quatro níveis, mini 6x6, anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Sudoku Sereno — jogue Sudoku clássico e mini online" },
+      { name: "twitter:description", content: "Sudoku moderno e relaxante com quatro níveis, mini 6x6, anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a7fe0e48-5669-4a3b-93b2-d0d6bd517112/id-preview-35aa1a0b--d34a693f-0d37-4c4c-b5d2-b088864c0a89.lovable.app-1785462401114.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a7fe0e48-5669-4a3b-93b2-d0d6bd517112/id-preview-35aa1a0b--d34a693f-0d37-4c4c-b5d2-b088864c0a89.lovable.app-1785462401114.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

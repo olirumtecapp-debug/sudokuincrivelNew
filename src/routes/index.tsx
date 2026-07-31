@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
         content:
           "Sudoku moderno e relaxante com quatro níveis, mini 6x6, anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador.",
       },
-      { property: "og:title", content: "Sudoku Sereno — jogue Sudoku online" },
+      { property: "og:title", content: "Sudoku Sereno — jogue Sudoku clássico e mini online" },
       {
         property: "og:description",
-        content: "Puzzles gerados na hora, modo anotações, dicas e desafio diário. Grátis, no celular e no PC.",
+        content: "Sudoku moderno e relaxante com quatro níveis, mini 6x6, anotações, dicas, desafio diário e estatísticas. Jogue no celular ou no computador.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
