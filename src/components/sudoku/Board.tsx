@@ -75,8 +75,8 @@ export function Board({
                 animate === "ok" && "grid-cell-pop",
                 animate === "erro" && "grid-cell-shake",
                 animate === "dica" && "grid-cell-pop bg-cell-hint",
-                c % boxW === 0 && c !== 0 && "ml-[2px]",
-                r % boxH === 0 && r !== 0 && "mt-[2px]",
+                c % boxW === 0 && c !== 0 && "border-l-2 border-l-grid-line-strong",
+                r % boxH === 0 && r !== 0 && "border-t-2 border-t-grid-line-strong",
               )}
               style={{
                 fontSize: `calc(${100 / size}cqw * 0.5)`,
