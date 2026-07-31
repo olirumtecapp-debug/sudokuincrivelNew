@@ -33,7 +33,6 @@ import { useSettings } from "@/hooks/useSettings";
 import { useFullscreen } from "@/hooks/useFullscreen";
 import {
   DIFFICULTIES,
-  DIFFICULTY_LABEL,
   formatTime,
   type Difficulty,
   type Variant,
