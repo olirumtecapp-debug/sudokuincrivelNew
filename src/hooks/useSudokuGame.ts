@@ -125,6 +125,10 @@ export function useSudokuGame(config: GameConfig, resume: boolean) {
     persistSave(state);
   }, [state, completed]);
 
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
   const conflicts = useMemo(() => (state ? findConflicts(spec, state.values) : new Set<number>()), [state, spec]);
 
   const givens = useMemo(() => (state ? state.puzzle.map((v) => v !== 0) : []), [state]);
