@@ -1,0 +1,26 @@
+{
+  "name": "Sudoku Sereno",
+  "short_name": "Sudoku",
+  "description": "Sudoku moderno e relaxante: clássico 9x9, mini 6x6, anotações, dicas e desafio diário.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7fafb",
+  "theme_color": "#7aa4b8",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
