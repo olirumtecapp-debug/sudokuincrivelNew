@@ -109,7 +109,7 @@ function Jogar() {
           </Link>
         </Button>
         <Badge variant="secondary">{search.variante === "mini" ? "Mini 6x6" : "Clássico 9x9"}</Badge>
-        <Badge variant="outline">{DIFFICULTY_LABEL[search.nivel]}</Badge>
+        <Badge variant="outline">{game.difficultyLabel}</Badge>
         {search.diario && <Badge className="bg-amber-soft text-amber-soft-foreground">Desafio diário</Badge>}
 
         <div className="ml-auto flex items-center gap-1">
@@ -207,14 +207,14 @@ function Jogar() {
       )}
 
       <Dialog open={game.completed}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md" showCloseButton={false}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 font-display text-2xl">
               <Check className="size-6 text-success" />
               Puzzle concluído!
             </DialogTitle>
             <DialogDescription>
-              {DIFFICULTY_LABEL[search.nivel]} · {formatTime(game.state?.seconds ?? 0)} ·{" "}
+              {game.difficultyLabel} · {formatTime(game.state?.seconds ?? 0)} ·{" "}
               {game.state?.mistakes ?? 0} erro(s)
             </DialogDescription>
           </DialogHeader>
