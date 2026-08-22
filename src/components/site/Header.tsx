@@ -19,38 +19,7 @@ export function Header() {
         </Link>
 
         <nav className="ml-2 hidden items-center gap-1 sm:flex">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/jogar">Jogar</Link>
-          </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/estatisticas">Estatísticas</Link>
-          </Button>
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2">
-          {supported && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggle}
-              aria-label={isFullscreen ? "Sair da tela cheia" : "Tela cheia"}
-              title={isFullscreen ? "Sair da tela cheia" : "Tela cheia"}
-            >
-              {isFullscreen ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
-            </Button>
-          )}
-          <Button asChild variant="ghost" size="icon" className="sm:hidden" aria-label="Estatísticas">
-            <Link to="/estatisticas">
-              <BarChart3 className="size-4" />
-            </Link>
-          </Button>
-          <div className="hidden md:block">
-            <InstallAppDialog />
-          </div>
-          <SupportPixDialog>
-            <Button variant="secondary" size="icon" aria-label="Apoiar o projeto" title="Apoiar o projeto">
-              <Heart className="size-4 fill-destructive text-destructive" />
-            </Button>
+          
           </SupportPixDialog>
         </div>
       </div>

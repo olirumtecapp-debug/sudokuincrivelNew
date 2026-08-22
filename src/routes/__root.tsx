@@ -1,3 +1,4 @@
+import { MuriloMasterAdmin } from "@/components/MuriloMasterAdmin";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -153,7 +154,8 @@ function RootComponent() {
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            {/* Required: nested routes render here. Removing <Outlet />
+      <MuriloMasterAdmin /> breaks all child routes. */}
             <Outlet />
           </main>
           <Footer />
